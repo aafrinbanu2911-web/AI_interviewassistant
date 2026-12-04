@@ -113,7 +113,7 @@ difficulty = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-st.sidebar.caption("Created by Senzen")
+st.sidebar.caption("Created by Aafrin Banu")
 
 
 # MAIN CONTENT

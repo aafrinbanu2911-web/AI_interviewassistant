@@ -14,12 +14,12 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Header */
+/* HEADER */
 .main-title {
     font-size: 32px;
     font-weight: 750;
     text-align: center;
-    color: #2563eb;
+    color: #172554;
 }
 
 .subtitle {
@@ -29,23 +29,23 @@ st.markdown("""
     margin-bottom: 25px;
 }
 
-/* Sidebar */
+/* SIDEBAR */
 [data-testid="stSidebar"] {
     border-right: 1px solid #e5e7eb;
 }
 
-/* Labels */
+/* LABELS */
 .stSelectbox label,
 .stRadio label {
     font-weight: 600;
     color: #334155;
 }
 
-/* All buttons */
+/* ALL BUTTONS */
 .stButton > button {
-    background-color: #2563eb !important;
+    background-color: #172554 !important;
     color: #ffffff !important;
-    border: 1px solid #2563eb !important;
+    border: 1px solid #172554 !important;
     border-radius: 8px;
     font-weight: 600;
 }
@@ -56,21 +56,23 @@ st.markdown("""
 }
 
 .stButton > button:hover {
-    background-color: #1d4ed8 !important;
-    border-color: #1d4ed8 !important;
+    background-color: #1e3a8a !important;
+    border-color: #1e3a8a !important;
     color: #ffffff !important;
 }
 
-/* Home navigation cards */
+/* HOME NAVIGATION BUTTONS */
 div.stButton > button[kind="secondary"] {
-    min-height: 160px;
+    min-height: 100px;
     white-space: pre-wrap;
-    font-size: 18px;
-    font-weight: 650;
-    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 12px;
+    line-height: 1.4;
 }
 
-/* Section heading */
+/* SECTION HEADING */
 .section-heading {
     font-size: 21px;
     font-weight: 700;
@@ -160,7 +162,7 @@ if st.session_state.page == "home":
     with col1:
 
         if st.button(
-            "📝\n\nInterview Questions\n\nGenerate questions and effective answers",
+            "📝 Interview Questions\nGenerate questions and effective answers",
             use_container_width=True,
             key="interview_navigation"
         ):
@@ -171,7 +173,7 @@ if st.session_state.page == "home":
     with col2:
 
         if st.button(
-            "💡\n\nExtra Tips\n\nGet additional interview guidance",
+            "💡 Extra Tips\nGet additional interview guidance",
             use_container_width=True,
             key="tips_navigation"
         ):
@@ -213,32 +215,21 @@ elif st.session_state.page == "interview":
 
         Generate exactly 5 important technical interview questions.
 
-        For EACH question provide:
+        For each question provide:
 
-        1. Interview Question:
-        Write a realistic technical interview question.
+        1. Interview Question
+        2. Effective and technically accurate answer
+        3. Practical example or code example
+        4. Interview tip
 
-        2. Effective Answer:
-        Give a technically accurate, detailed but easy-to-understand
-        answer. Explain the concept clearly.
+        After all 5 questions provide:
 
-        3. Practical Example:
-        Include a relevant real-world example or code example
-        wherever appropriate.
-
-        4. Interview Tip:
-        Explain how the candidate should approach this question.
-
-        AFTER THE 5 QUESTIONS, PROVIDE:
-
-        5. Additional Preparation Steps:
-        - 3 important topics to study next.
+        - 3 important topics to study.
         - 2 practical tasks to improve technical skills.
         - 3 common interview mistakes to avoid.
         - One final preparation tip.
 
-        Use clear headings and numbered questions.
-        Avoid unnecessary repetition.
+        Keep answers clear, practical and easy to understand.
         """
 
         try:
@@ -337,7 +328,7 @@ elif st.session_state.page == "tips":
         1. Five practical and useful tips about this topic.
         2. A simple example for each tip.
         3. One realistic interview situation.
-        4. Three actionable steps the candidate can follow.
+        4. Three actionable preparation steps.
 
         Make the guidance specific to the selected job role.
         Keep it clear, practical and easy to understand.
@@ -377,7 +368,7 @@ elif st.session_state.page == "tips":
         except Exception as e:
             st.error(f"Something went wrong: {e}")
 
-
+    # DISPLAY TIPS
     if st.session_state.tips_output:
 
         st.divider()
@@ -386,6 +377,10 @@ elif st.session_state.page == "tips":
 
         st.markdown(st.session_state.tips_output)
 
+
+# ==================================
+# FOOTER
+# ==================================
 
 st.divider()
 

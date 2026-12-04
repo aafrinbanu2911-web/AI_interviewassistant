@@ -1,4 +1,3 @@
-
 import streamlit as st
 from groq import Groq
 
@@ -9,17 +8,14 @@ st.set_page_config(
     layout="wide"
 )
 
-
 # CUSTOM CSS
 st.markdown("""
 <style>
-
-/* HEADER */
 .main-title {
     font-size: 32px;
     font-weight: 750;
     text-align: center;
-    color: #172554;
+    color: #2563eb;
 }
 
 .subtitle {
@@ -29,69 +25,50 @@ st.markdown("""
     margin-bottom: 25px;
 }
 
-/* SIDEBAR */
 [data-testid="stSidebar"] {
     border-right: 1px solid #e5e7eb;
 }
 
-/* LABELS */
 .stSelectbox label,
 .stRadio label {
     font-weight: 600;
     color: #334155;
 }
 
-/* ALL BUTTONS */
+/* Button visibility */
 .stButton > button {
-    background-color: #172554 !important;
-    color: #ffffff !important;
-    border: 1px solid #172554 !important;
+    background-color: #2563eb !important;
+    color: white !important;
+    border: 1px solid #2563eb !important;
     border-radius: 8px;
     font-weight: 600;
 }
 
 .stButton > button p,
 .stButton > button span {
-    color: #ffffff !important;
+    color: white !important;
 }
 
 .stButton > button:hover {
-    background-color: #1e3a8a !important;
-    border-color: #1e3a8a !important;
-    color: #ffffff !important;
+    background-color: #1d4ed8 !important;
+    color: white !important;
 }
 
-/* HOME NAVIGATION BUTTONS */
-div.stButton > button[kind="secondary"] {
-    min-height: 100px;
-    white-space: pre-wrap;
-    font-size: 15px;
-    font-weight: 600;
-    border-radius: 10px;
-    padding: 10px 12px;
-    line-height: 1.4;
-}
-
-/* SECTION HEADING */
 .section-heading {
     font-size: 21px;
     font-weight: 700;
     color: #1e293b;
 }
 
+/* Reduce navigation button size */
+.stButton > button {
+    min-height: 38px !important;
+    padding: 5px 10px !important;
+    font-size: 14px !important;
+    border-radius: 7px !important;
+}
 </style>
 """, unsafe_allow_html=True)
-
-
-# SESSION STATE
-if "page" not in st.session_state:
-    st.session_state.page = "home"
-
-if "interview_output" not in st.session_state:
-    st.session_state.interview_output = ""
-
-if "tips_output" not in st.session_state:
-    st.session_state.tips_output = ""
 
 
 # HEADER
@@ -128,7 +105,6 @@ difficulty = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-
 st.sidebar.markdown("### 📚 Preparation Includes")
 st.sidebar.caption("✓ Technical Questions")
 st.sidebar.caption("✓ Detailed Answers")
@@ -144,60 +120,27 @@ key = st.secrets["groq_api_key"]
 client = Groq(api_key=key)
 
 
-# ==================================
-# HOME PAGE
-# ==================================
+# SESSION STATE
+if "interview_output" not in st.session_state:
+    st.session_state.interview_output = ""
 
-if st.session_state.page == "home":
+if "tips_output" not in st.session_state:
+    st.session_state.tips_output = ""
+
+
+# MAIN PAGE - TWO COLUMNS
+left_col, right_col = st.columns([1.3, 1])
+
+
+# LEFT SIDE - INTERVIEW QUESTIONS
+with left_col:
 
     st.markdown(
-        '<div class="section-heading">✨ Choose Your Preparation</div>',
+        '<div class="section-heading">🚀 Interview Preparation</div>',
         unsafe_allow_html=True
     )
 
-    st.write("Select a section to get started.")
-
-    col1, col2 = st.columns(2, gap="large")
-
-    with col1:
-
-        if st.button(
-            "📝 Interview Questions\nGenerate questions and effective answers",
-            use_container_width=True,
-            key="interview_navigation"
-        ):
-
-            st.session_state.page = "interview"
-            st.rerun()
-
-    with col2:
-
-        if st.button(
-            "💡 Extra Tips\nGet additional interview guidance",
-            use_container_width=True,
-            key="tips_navigation"
-        ):
-
-            st.session_state.page = "tips"
-            st.rerun()
-
-
-# ==================================
-# INTERVIEW QUESTIONS PAGE
-# ==================================
-
-elif st.session_state.page == "interview":
-
-    if st.button("← Back to Home"):
-        st.session_state.page = "home"
-        st.rerun()
-
-    st.markdown("## 📝 Interview Questions & Answers")
-
-    st.write(
-        "Generate technical questions with detailed answers "
-        "and practical examples."
-    )
+    st.write("Generate technical interview questions with effective answers.")
 
     st.info(f"💼 **Role:** {role}  \n📊 **Level:** {difficulty}")
 
@@ -207,48 +150,38 @@ elif st.session_state.page == "interview":
     ):
 
         prompt = f"""
-        Act as an expert technical interviewer with 10 years
-        of professional experience.
+        Act as an expert technical interviewer with 10 years of experience.
 
         Job Role: {role}
-        Difficulty Level: {difficulty}
+        Difficulty: {difficulty}
 
         Generate exactly 5 important technical interview questions.
 
         For each question provide:
 
         1. Interview Question
-        2. Effective and technically accurate answer
-        3. Practical example or code example
-        4. Interview tip
+        2. Detailed and technically accurate Answer
+        3. Practical Example or Code Example
+        4. Interview Tip
 
         After all 5 questions provide:
-
         - 3 important topics to study.
-        - 2 practical tasks to improve technical skills.
+        - 2 practical tasks to practise.
         - 3 common interview mistakes to avoid.
         - One final preparation tip.
 
-        Keep answers clear, practical and easy to understand.
+        Keep answers clear, useful and easy to understand.
         """
 
         try:
-
-            with st.spinner(
-                "🤖 AI is preparing your interview questions and answers..."
-            ):
+            with st.spinner("🤖 Generating interview questions and answers..."):
 
                 response = client.chat.completions.create(
                     model="openai/gpt-oss-20b",
                     messages=[
                         {
                             "role": "system",
-                            "content": (
-                                "You are an experienced technical interviewer "
-                                "and professional interview coach. "
-                                "Your answers must be accurate, practical "
-                                "and easy to understand."
-                            )
+                            "content": "You are an experienced technical interviewer and interview coach."
                         },
                         {
                             "role": "user",
@@ -265,37 +198,25 @@ elif st.session_state.page == "interview":
             st.success("Interview preparation completed!")
 
         except Exception as e:
-            st.error(f"Something went wrong: {e}")
+            st.error(f"Error: {e}")
 
-    # DISPLAY INTERVIEW RESULTS
+    # DISPLAY INTERVIEW OUTPUT
     if st.session_state.interview_output:
-
         st.divider()
-
-        st.markdown("### 📋 Your Interview Preparation")
-
+        st.markdown("### 📝 Interview Questions & Answers")
         st.markdown(st.session_state.interview_output)
 
 
-# ==================================
-# EXTRA TIPS PAGE
-# ==================================
+# RIGHT SIDE - EXTRA TIPS
+with right_col:
 
-elif st.session_state.page == "tips":
-
-    if st.button("← Back to Home"):
-        st.session_state.page = "home"
-        st.rerun()
-
-    st.markdown("## 💡 Extra Interview Tips")
-
-    st.write(
-        "Choose a topic to receive additional interview guidance."
+    st.markdown(
+        '<div class="section-heading">💡 Extra Interview Tips</div>',
+        unsafe_allow_html=True
     )
 
-    st.info(f"💼 **Selected Role:** {role}")
+    st.write("Get additional guidance for your interview.")
 
-    # RADIO OPTIONS
     tip_option = st.radio(
         "Select a topic:",
         [
@@ -307,9 +228,6 @@ elif st.session_state.page == "tips":
         key="tip_selection"
     )
 
-    st.divider()
-
-    # GENERATE EXTRA TIPS
     if st.button(
         "💡 Generate Extra Tips",
         use_container_width=True
@@ -318,38 +236,30 @@ elif st.session_state.page == "tips":
         tip_prompt = f"""
         Act as a professional interview coach.
 
-        Job Role: {role}
+        The candidate is preparing for a {role} interview.
         Difficulty Level: {difficulty}
 
-        Selected Topic: {tip_option}
+        Topic: {tip_option}
 
         Provide:
-
-        1. Five practical and useful tips about this topic.
+        1. Five practical tips about this topic.
         2. A simple example for each tip.
-        3. One realistic interview situation.
-        4. Three actionable preparation steps.
+        3. One real interview situation.
+        4. Three actionable steps the candidate can follow.
 
         Make the guidance specific to the selected job role.
-        Keep it clear, practical and easy to understand.
-        Avoid generic advice.
+        Keep it clear and practical.
         """
 
         try:
-
-            with st.spinner(
-                "💡 AI is preparing your extra interview tips..."
-            ):
+            with st.spinner("💡 Preparing your extra tips..."):
 
                 response = client.chat.completions.create(
                     model="openai/gpt-oss-20b",
                     messages=[
                         {
                             "role": "system",
-                            "content": (
-                                "You are a professional interview preparation "
-                                "coach who provides practical guidance."
-                            )
+                            "content": "You are a professional interview preparation coach."
                         },
                         {
                             "role": "user",
@@ -363,25 +273,19 @@ elif st.session_state.page == "tips":
                     response.choices[0].message.content
                 )
 
-            st.success("Extra tips generated successfully!")
+            st.success("Extra tips generated!")
 
         except Exception as e:
-            st.error(f"Something went wrong: {e}")
+            st.error(f"Error: {e}")
 
-    # DISPLAY TIPS
+    # DISPLAY EXTRA TIPS
     if st.session_state.tips_output:
-
         st.divider()
-
         st.markdown("### 📌 Your Extra Tips")
-
         st.markdown(st.session_state.tips_output)
 
 
-# ==================================
 # FOOTER
-# ==================================
-
 st.divider()
 
 st.markdown(

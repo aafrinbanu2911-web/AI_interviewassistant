@@ -104,30 +104,23 @@ difficulty = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-
 st.sidebar.markdown("### 📚 Preparation Includes")
 st.sidebar.caption("✓ 5 Technical Questions")
 st.sidebar.caption("✓ Detailed Answers")
 st.sidebar.caption("✓ Concept Explanations")
 st.sidebar.caption("✓ Additional Interview Tips")
-
 st.sidebar.divider()
-st.sidebar.caption("Created by Senzen")
-
-
-
+st.sidebar.caption("Created by Aafrin Banu ")
 st.markdown(
     '<div class="section-heading">🚀 Start Your Preparation</div>',
     unsafe_allow_html=True
 )
-
 st.write(
     "Get customized interview questions, effective answers "
     "and additional preparation guidance."
 )
 
 col1, col2 = st.columns(2)
-
 with col1:
     st.info(f"💼 **Role:** {role}")
 
@@ -136,9 +129,6 @@ with col2:
 
 
 st.write("")
-
-
-
 key = st.secrets["groq_api_key"]
 client = Groq(api_key=key)
 

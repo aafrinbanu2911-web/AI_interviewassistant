@@ -4,79 +4,89 @@ from groq import Groq
 st.set_page_config(
     page_title="AI Interview Assistant",
     page_icon="🎯",
-    layout="wide"
+    layout="centered"
 )
 st.markdown("""
 <style>
-.stApp {
-    background: linear-gradient(135deg, #0f172a, #172554);
-    color: white;
-}
 .main-title {
-    font-size: 42px;
-    font-weight: 800;
-    color: #60a5fa;
+    font-size: 32px;
+    font-weight: 750;
     text-align: center;
+    color: #2563eb;
+    margin-bottom: 5px;
 }
 
 .subtitle {
     text-align: center;
-    color: #cbd5e1;
-    font-size: 17px;
-    margin-bottom: 35px;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
 }
 
-.section-title {
-    color: #93c5fd;
-    font-size: 23px;
-    font-weight: bold;
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid #e5e7eb;
 }
 
-.question-card {
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    color: #f8fafc;
+.stSelectbox label,
+.stRadio label {
+    font-weight: 600;
 }
 
-div.stButton > button {
+.stButton > button {
     background-color: #2563eb;
     color: white;
-    border-radius: 10px;
+    border-radius: 8px;
     border: none;
-    height: 48px;
-    font-weight: bold;
-    width: 100%;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: 0.2s;
 }
 
-div.stButton > button:hover {
+.stButton > button:hover {
     background-color: #1d4ed8;
     color: white;
     border: none;
 }
 
-[data-testid="stSidebar"] {
-    background-color: #111827;
+/* Question container */
+.question-card {
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+    background-color: #f8fafc;
 }
+
+/* Section headings */
+.section-heading {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# HEADER
+
+
 st.markdown(
     '<div class="main-title">🎯 AI INTERVIEW ASSISTANT</div>',
     unsafe_allow_html=True
 )
 
 st.markdown(
-    '<div class="subtitle">Prepare smarter. Practice better. Crack your interview.</div>',
+    '<div class="subtitle">Your smart companion for interview preparation</div>',
     unsafe_allow_html=True
 )
 
-# SIDEBAR
-st.sidebar.title("⚙️ Interview Settings")
-st.sidebar.write("Customize your interview experience.")
+st.divider()
+
+
+
+st.sidebar.title("⚙️ Settings")
+st.sidebar.caption("Customize your interview")
 
 role = st.sidebar.selectbox(
     "💼 Select Job Role",
@@ -90,41 +100,49 @@ role = st.sidebar.selectbox(
 
 difficulty = st.sidebar.radio(
     "📊 Difficulty Level",
-    ["Beginner", "Intermediate", "Advanced"]
+    ["Beginner", "Intermediate", "Advanced"],
+    horizontal=False
 )
 
-st.sidebar.markdown("---")
-st.sidebar.caption("Created by Aafrin Banu")
+st.sidebar.divider()
+st.sidebar.caption("Created by Senzen")
 
 
-st.markdown('<div class="section-title">🚀 Start Your Preparation</div>',
-            unsafe_allow_html=True)
+# MAIN CONTENT
+st.markdown(
+    '<div class="section-heading">🚀 Prepare for Your Interview</div>',
+    unsafe_allow_html=True
+)
 
-st.write("Generate AI-powered interview questions based on your selected role and difficulty.")
+st.write(
+    "Select your preferred job role and difficulty level "
+    "from the sidebar to generate interview questions."
+)
+
 
 col1, col2 = st.columns(2)
 
 with col1:
-    st.info(f"**Selected Role:** {role}")
+    st.info(f"💼 **Role:** {role}")
 
 with col2:
-    st.info(f"**Difficulty:** {difficulty}")
+    st.info(f"📊 **Level:** {difficulty}")
 
-# GROQ CLIENT
+
+st.write("")
+
 key = st.secrets["groq_api_key"]
 client = Groq(api_key=key)
-
-# GENERATE QUESTIONS
-if st.button("✨ Generate Interview Questions"):
+if st.button("✨ Generate Questions", use_container_width=True):
 
     prompt = (
         f"Generate exactly 5 technical interview questions "
-        f"for a {role} at {difficulty} difficulty level. "
+        f"for the role of {role} at {difficulty} difficulty level. "
         "Number each question clearly."
     )
 
     try:
-        with st.spinner("🤖 AI is preparing your interview questions..."):
+        with st.spinner("Generating your interview questions..."):
 
             response = client.chat.completions.create(
                 model="openai/gpt-oss-20b",
@@ -143,14 +161,10 @@ if st.button("✨ Generate Interview Questions"):
 
             output = response.choices[0].message.content
 
-        st.success("Your interview questions are ready!")
+        st.success("Questions generated successfully!")
 
-        st.markdown(
-            '<div class="section-title">📝 Your Interview Questions</div>',
-            unsafe_allow_html=True
-        )
+        st.markdown("### 📝 Interview Questions")
 
-        
         questions = output.split("\n")
 
         for question in questions:
@@ -161,10 +175,13 @@ if st.button("✨ Generate Interview Questions"):
                 )
 
     except Exception as e:
-        st.error(f"Something went wrong: {e}")
-st.markdown("---")
+        st.error(f"Error: {e}")
+
+st.divider()
+
 st.markdown(
-    "<center style='color:#94a3b8;'>AI Interview Assistant | Powered by Groq</center>",
+    "<center style='color:#94a3b8; font-size:13px;'>"
+    "AI Interview Assistant · Powered by Groq"
+    "</center>",
     unsafe_allow_html=True
 )
-

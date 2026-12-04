@@ -82,9 +82,6 @@ st.markdown(
 )
 
 st.divider()
-
-
-
 st.sidebar.title("⚙️ Interview Settings")
 st.sidebar.caption("Customize your preparation")
 
@@ -101,6 +98,18 @@ role = st.sidebar.selectbox(
 difficulty = st.sidebar.radio(
     "📊 Difficulty Level",
     ["Beginner", "Intermediate", "Advanced"]
+)
+st.markdown("### 💡 Extra Interview Tips")
+
+tip_option = st.radio(
+    "Choose what you need help with:",
+    [
+        "Answering Techniques",
+        "Technical Preparation",
+        "HR Interview Tips",
+        "Common Mistakes"
+    ],
+    horizontal=True
 )
 
 st.sidebar.divider()
